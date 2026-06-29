@@ -2,19 +2,49 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>My Tool Share</title>
+    <title>Tool Suite</title>
     <style>
-        body { font-family: sans-serif; text-align: center; background-color: #f4f4f9; padding: 50px; }
-        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
-        input { padding: 12px; width: 250px; border: 2px solid #ddd; border-radius: 8px; }
-        button { padding: 12px 25px; background-color: #2ea44f; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        body { background-color: #008080; font-family: 'MS Sans Serif', sans-serif; padding: 20px; }
+        .window { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; width: 600px; padding: 5px; margin-bottom: 20px; }
+        .title-bar { background: #000080; color: white; padding: 3px; font-weight: bold; display: flex; justify-content: space-between; }
+        .content { padding: 15px; }
+        .flex { display: flex; gap: 20px; }
+        button { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; padding: 5px 15px; cursor: pointer; }
+        button:active { border-color: #000 #fff #fff #000; }
+        img { width: 200px; height: 150px; border: 2px inset #fff; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>나의 도구</h1>
-        <input type="text" id="toolInput" placeholder="내용을 입력하세요">
-        <button onclick="alert('작동합니다!')">실행</button>
+
+    <div class="flex">
+        <div class="window" style="width: 250px;">
+            <div class="title-bar">Image Viewer</div>
+            <div class="content"><img src="your-image.jpg" alt="사진"></div>
+        </div>
+        <div class="window" style="width: 250px;">
+            <div class="title-bar">Text Pad</div>
+            <div class="content"><h1>HELLO</h1></div>
+        </div>
     </div>
+
+    <div class="window">
+        <div class="title-bar">Tool Suite</div>
+        <div class="content">
+            <button onclick="downloadFile()">Download</button>
+            <button onclick="smallTalk()">Small talk</button>
+            <div style="margin-top:15px;">Activity Log</div>
+            <input type="text" style="width:100%;" id="log" readonly>
+        </div>
+    </div>
+
+    <script>
+        function downloadFile() {
+            document.getElementById('log').value = "파일 다운로드 시작...";
+            // 실제 파일 다운로드 링크 연결 시 추가
+        }
+        function smallTalk() {
+            document.getElementById('log').value = "반갑습니다! 무엇을 도와드릴까요?";
+        }
+    </script>
 </body>
 </html>
